@@ -119,6 +119,7 @@ window.addEventListener('DOMContentLoaded', async () => {
                     ClosetUI.showMessage(`${user.displayName || 'Google ?ъ슜??}?? ?섏쁺?⑸땲??`, 'success');
                 } catch (error) {
                     console.error('Google login error:', error);
+                    document.getElementById('nickname-form').classList.remove('hidden');
                     const code = error.code || 'unknown';
                     const hints = {
                         'auth/unauthorized-domain': 'Firebase ?뱀씤 ?꾨찓?몄뿉 ?꾩옱 二쇱냼瑜?異붽??섏꽭??',
@@ -128,6 +129,13 @@ window.addEventListener('DOMContentLoaded', async () => {
                         'auth/network-request-failed': '?명꽣???곌껐???뺤씤?섏꽭??'
                     };
                     ClosetUI.showMessage(`濡쒓렇???ㅽ뙣 (${code}): ${hints[code] || 'F12 Console?먯꽌 ?먯꽭???ㅻ쪟瑜??뺤씤?섏꽭??'}`, 'error');
+                }
+            });
+
+            document.getElementById('btn-local-login').addEventListener('click', () => {
+                document.getElementById('nickname-form').classList.toggle('hidden');
+                if (!document.getElementById('nickname-form').classList.contains('hidden')) {
+                    document.getElementById('nickname-input').focus();
                 }
             });
 
