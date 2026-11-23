@@ -1,23 +1,137 @@
-(() => {
+﻿(() => {
 document.getElementById('item-image-file').addEventListener('change', (e) => {
             const display = document.getElementById('file-name-display');
             if (e.target.files && e.target.files.length > 0) {
                 display.innerText = e.target.files[0].name;
                 display.classList.add('text-indigo-600');
             } else {
-                display.innerText = '선택된 파일 없음';
+                display.innerText = '?좏깮???뚯씪 ?놁쓬';
                 display.classList.remove('text-indigo-600');
             }
         });
 
-window.addEventListener('DOMContentLoaded', () => {
-            if (ClosetState.currentUser) {
-                ClosetView.showMainScreen();
-            } else {
-                ClosetView.showAuthScreen();
-            }
+window.addEventListener('DOMContentLoaded', async () => {
+            const tourSteps = [
+                { target: '#view-closet h2', activateSelector: '.nav-tab[data-target="view-closet"]', title: '\uC637\uC7A5 \uAD00\uB9AC', description: '\uCD94\uAC00\uD55C \uC637\uC744 \uCE74\uD14C\uACE0\uB9AC\uBCC4\uB85C \uD55C\uB208\uC5D0 \uD655\uC778\uD558\uACE0 \uAD00\uB9AC\uD574\uC694.' },
+                { target: '#btn-add', title: '\uC637 \uCD94\uAC00\uD558\uAE30', description: '\uC637 \uC774\uB984\uC774\uB098 \uC0AC\uC9C4\uC744 \uB4F1\uB85D\uD558\uBA74 \uC637\uC7A5\uC5D0 \uC800\uC7A5\uB429\uB2C8\uB2E4.' },
+                { target: '.nav-tab[data-target="view-rate"]', activate: true, title: '\uCF54\uB514 \uD3C9\uAC00', description: '\uC0C1\uC758\uC640 \uD558\uC758\uB97C \uACE8\uB77C \uC624\uB298\uC758 \uCF54\uB514\uB97C \uD3C9\uAC00\uD574\uBCF4\uC138\uC694.' },
+                { target: '.nav-tab[data-target="view-rec"]', activate: true, title: '\uCF54\uB514 \uCD94\uCC9C', description: '\uB0A0\uC528\uC640 \uC57D\uC18D\uC744 \uC785\uB825\uD558\uBA74 \uC637\uC7A5\uC5D0 \uC788\uB294 \uC544\uC774\uD15C\uC73C\uB85C \uCF54\uB514\uB97C \uCD94\uCC9C\uD574\uC694.' },
+                { target: '#btn-settings', title: '\uC124\uC815', description: '\uD654\uBA74 \uD06C\uAE30\uC640 \uB2E4\uD06C\uBAA8\uB4DC\uB97C \uC870\uC808\uD558\uACE0, \uC5EC\uAE30\uC11C \uB85C\uADF8\uC544\uC6C3\uD560 \uC218 \uC788\uC5B4\uC694.' }
+            ];
+            const tour = document.getElementById('feature-tour');
+            const focus = document.getElementById('tour-focus');
+            const card = document.getElementById('tour-card');
+            let tourIndex = 0;
+            let activeTour = false;
+            const finishTour = () => {
+                activeTour = false;
+                tour.classList.add('hidden');
+                localStorage.setItem('closet_tour_done', 'yes');
+            };
+            const positionTour = () => {
+                if (!activeTour) return;
+                const target = document.querySelector(tourSteps[tourIndex].target);
+                if (!target) return;
+                const rect = target.getBoundingClientRect();
+                const pad = 6;
+                focus.style.left = `${Math.max(4, rect.left - pad)}px`;
+                focus.style.top = `${Math.max(4, rect.top - pad)}px`;
+                focus.style.width = `${Math.min(window.innerWidth - 8, rect.width + pad * 2)}px`;
+                focus.style.height = `${Math.min(window.innerHeight - 8, rect.height + pad * 2)}px`;
+                const cardWidth = Math.min(340, window.innerWidth - 32);
+                card.style.width = `${cardWidth}px`;
+                const cardHeight = card.offsetHeight;
+                const left = Math.min(window.innerWidth - cardWidth - 16, Math.max(16, rect.left + rect.width / 2 - cardWidth / 2));
+                const below = rect.bottom + cardHeight + 24 < window.innerHeight;
+                card.style.left = `${left}px`;
+                card.style.top = `${below ? rect.bottom + 18 : Math.max(16, rect.top - cardHeight - 18)}px`;
+            };
+            const showTourStep = () => {
+                const step = tourSteps[tourIndex];
+                if (step.activateSelector) document.querySelector(step.activateSelector)?.click();
+                if (step.activate) document.querySelector(step.target)?.click();
+                document.getElementById('tour-title').textContent = step.title;
+                document.getElementById('tour-description').textContent = step.description;
+                document.getElementById('tour-step-count').textContent = `${tourIndex + 1} / ${tourSteps.length}`;
+                document.getElementById('tour-prev').classList.toggle('hidden', tourIndex === 0);
+                document.getElementById('tour-next').textContent = tourIndex === tourSteps.length - 1 ? '\uC644\uB8CC' : '\uB2E4\uC74C';
+                requestAnimationFrame(positionTour);
+            };
+            const startTour = (force = false) => {
+                if (activeTour) return;
+                if (!force && localStorage.getItem('closet_tour_done') === 'yes') return;
+                if (!document.getElementById('main-screen') || document.getElementById('main-screen').classList.contains('hidden')) return;
+                tourIndex = 0;
+                activeTour = true;
+                tour.classList.remove('hidden');
+                showTourStep();
+            };
+            document.getElementById('tour-next').addEventListener('click', () => {
+                if (tourIndex >= tourSteps.length - 1) return finishTour();
+                tourIndex += 1;
+                showTourStep();
+            });
+            document.getElementById('tour-prev').addEventListener('click', () => {
+                if (tourIndex <= 0) return;
+                tourIndex -= 1;
+                showTourStep();
+            });
+            document.getElementById('tour-skip').addEventListener('click', finishTour);
+            window.addEventListener('resize', positionTour);
+            document.querySelector('main')?.addEventListener('scroll', positionTour, { passive: true });
+            document.getElementById('btn-replay-tour').addEventListener('click', () => {
+                document.getElementById('modal-settings').classList.add('hidden');
+                startTour(true);
+            });
+            const scaleInput = document.getElementById('ui-scale');
+            const scaleValue = document.getElementById('ui-scale-value');
+            const applyScale = (value) => {
+                const scale = Math.min(120, Math.max(80, Number(value) || 100));
+                document.documentElement.style.setProperty('--ui-scale', `${scale / 100}`);
+                scaleInput.value = scale;
+                scaleValue.textContent = `${scale}%`;
+                localStorage.setItem('closet_ui_scale', String(scale));
+            };
+            applyScale(localStorage.getItem('closet_ui_scale') || 100);
+            document.getElementById('btn-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.remove('hidden'));
+            document.getElementById('btn-close-settings').addEventListener('click', () => document.getElementById('modal-settings').classList.add('hidden'));
+            document.getElementById('modal-settings').addEventListener('click', (event) => {
+                if (event.target.id === 'modal-settings') event.currentTarget.classList.add('hidden');
+            });
+            scaleInput.addEventListener('input', (event) => applyScale(event.target.value));
+            const darkToggle = document.getElementById('btn-toggle-dark');
+            const applyDarkMode = (enabled) => {
+                document.documentElement.classList.toggle('dark', enabled);
+                darkToggle.setAttribute('aria-pressed', String(enabled));
+                darkToggle.innerHTML = enabled ? '&#44200;&#51664;' : '&#45140;';
+                localStorage.setItem('closet_dark_mode', enabled ? 'on' : 'off');
+            };
+            applyDarkMode(localStorage.getItem('closet_dark_mode') === 'on');
+            darkToggle.addEventListener('click', () => applyDarkMode(!document.documentElement.classList.contains('dark')));
+            ClosetView.showAuthScreen();
 
-            document.getElementById('nickname-form').addEventListener('submit', (e) => {
+            document.getElementById('btn-google-login').addEventListener('click', async () => {
+                try {
+                    const user = await ClosetState.signInWithGoogle();
+                    ClosetView.showMainScreen();
+                    setTimeout(startTour, 350);
+                    ClosetState.loadUserData().then(() => ClosetView.renderCloset());
+                    ClosetUI.showMessage(`${user.displayName || 'Google ?ъ슜??}?? ?섏쁺?⑸땲??`, 'success');
+                } catch (error) {
+                    console.error('Google login error:', error);
+                    const code = error.code || 'unknown';
+                    const hints = {
+                        'auth/unauthorized-domain': 'Firebase ?뱀씤 ?꾨찓?몄뿉 ?꾩옱 二쇱냼瑜?異붽??섏꽭??',
+                        'auth/operation-not-allowed': 'Firebase?먯꽌 Google 濡쒓렇???쒓났?낆껜瑜?耳쒖꽭??',
+                        'auth/popup-blocked': '釉뚮씪?곗??먯꽌 ?앹뾽???덉슜?섏꽭??',
+                        'auth/popup-closed-by-user': '濡쒓렇??李쎌뿉??怨꾩젙 ?좏깮???꾨즺?섏꽭??',
+                        'auth/network-request-failed': '?명꽣???곌껐???뺤씤?섏꽭??'
+                    };
+                    ClosetUI.showMessage(`濡쒓렇???ㅽ뙣 (${code}): ${hints[code] || 'F12 Console?먯꽌 ?먯꽭???ㅻ쪟瑜??뺤씤?섏꽭??'}`, 'error');
+                }
+            });
+
+            document.getElementById('nickname-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const input = document.getElementById('nickname-input');
                 const keyInput = document.getElementById('api-key-input');
@@ -26,17 +140,26 @@ window.addEventListener('DOMContentLoaded', () => {
                     ClosetState.apiKey = keyInput.value.trim();
                     localStorage.setItem('closet_nickname', ClosetState.currentUser);
                     if (ClosetState.apiKey) localStorage.setItem('closet_api_key', ClosetState.apiKey);
+
+                    await ClosetState.loadUserData();
                     ClosetView.showMainScreen();
-                    ClosetUI.showMessage(`반갑습니다, ${ClosetState.currentUser}님! 스마트 옷장이 열렸습니다.`, 'success');
+                    setTimeout(startTour, 350);
+                    ClosetState.loadUserData().then(() => ClosetView.renderCloset());
+                    ClosetUI.showMessage(`諛섍컩?듬땲?? ${ClosetState.currentUser}?? ?ㅻ쭏???룹옣???대졇?듬땲??`, 'success');
                 }
             });
 
             document.getElementById('btn-logout').addEventListener('click', () => {
-                ClosetUI.showConfirm('옷장을 닫으시겠습니까?', '데이터는 기기에 안전하게 보관됩니다.', () => {
+                document.getElementById('modal-settings').classList.add('hidden');
+                ClosetUI.showConfirm('?룹옣???レ쑝?쒓쿋?듬땲源?', '濡쒓렇?꾩썐?대룄 濡쒖뺄 ?곗씠?곕뒗 蹂닿??⑸땲??', async () => {
                     localStorage.removeItem('closet_nickname');
                     localStorage.removeItem('closet_api_key');
+                    applyDarkMode(false);
                     ClosetState.currentUser = null;
                     ClosetState.apiKey = null;
+                    if (ClosetState.auth) {
+                        await ClosetState.signOut();
+                    }
                     ClosetView.showAuthScreen();
                 });
             });
@@ -76,7 +199,7 @@ window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('btn-close-add').addEventListener('click', () => {
                 document.getElementById('modal-add').classList.add('hidden');
                 document.getElementById('add-item-form').reset();
-                document.getElementById('file-name-display').innerText = '선택된 파일 없음';
+                document.getElementById('file-name-display').innerText = '?좏깮???뚯씪 ?놁쓬';
                 document.getElementById('file-name-display').classList.remove('text-indigo-600');
             });
             document.getElementById('btn-close-detail').addEventListener('click', () => document.getElementById('modal-detail').classList.add('hidden'));
@@ -89,12 +212,12 @@ window.addEventListener('DOMContentLoaded', () => {
                 const hasImage = imageFileInput.files && imageFileInput.files[0];
 
                 if (!manualName && !manualCategory && !hasImage) {
-                    return ClosetUI.showMessage("의류 이름, 카테고리 또는 사진 중 하나 이상을 입력해주세요.", 'error');
+                    return ClosetUI.showMessage("?섎쪟 ?대쫫, 移댄뀒怨좊━ ?먮뒗 ?ъ쭊 以??섎굹 ?댁긽???낅젰?댁＜?몄슂.", 'error');
                 }
 
                 const submitBtn = document.getElementById('btn-submit-add');
                 const originalHtml = submitBtn.innerHTML;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> 의류 등록 및 분석 중...';
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> ?섎쪟 ?깅줉 諛?遺꾩꽍 以?..';
                 submitBtn.disabled = true;
 
                 try {
@@ -120,13 +243,14 @@ window.addEventListener('DOMContentLoaded', () => {
                     };
 
                     ClosetState.clothingItems.unshift(newItem);
-                    localStorage.setItem('closet_items', JSON.stringify(ClosetState.clothingItems));
+                    ClosetState.saveLocalItems();
+                    await ClosetState.saveUserData();
 
-                    ClosetUI.showMessage(`[${analysis.category}] ${analysis.name} 등록 완료!`, 'success');
+                    ClosetUI.showMessage(`[${analysis.category}] ${analysis.name} ?깅줉 ?꾨즺!`, 'success');
                     ClosetView.renderCloset();
                     document.getElementById('btn-close-add').click();
                 } catch (error) {
-                    ClosetUI.showMessage('등록 중 오류가 발생했습니다.', 'error');
+                    ClosetUI.showMessage('?깅줉 以??ㅻ쪟媛 諛쒖깮?덉뒿?덈떎.', 'error');
                 } finally {
                     submitBtn.innerHTML = originalHtml;
                     submitBtn.disabled = false;
@@ -144,13 +268,13 @@ window.addEventListener('DOMContentLoaded', () => {
                     const itemName = radio.value;
                     if (itemName && itemName.trim() !== '') {
                         selectedClothesMap[cat] = itemName;
-                        if (cat === '상의' || cat === '원피스') hasTop = true;
-                        if (cat === '하의') hasBottom = true;
+                        if (cat === '?곸쓽' || cat === '?먰뵾??) hasTop = true;
+                        if (cat === '?섏쓽') hasBottom = true;
                     }
                 });
 
                 if (!hasTop || !hasBottom) {
-                    return ClosetUI.showMessage("상의와 하의를 모두 1개씩 선택해야 평가가 가능합니다!", "error");
+                    return ClosetUI.showMessage("?곸쓽? ?섏쓽瑜?紐⑤몢 1媛쒖뵫 ?좏깮?댁빞 ?됯?媛 媛?ν빀?덈떎!", "error");
                 }
 
                 try {
@@ -160,7 +284,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
                     document.getElementById('btn-share-coord').onclick = () => {
                         const clothesTextList = Object.entries(selectedClothesMap).map(([c, n]) => `[${c}] ${n}`).join('\n');
-                        const shareText = `🖤 나의 느좋 패션 테스트 결과 🖤\n\n[선택한 아이템]\n${clothesTextList}\n\n✨ 완벽한 핏과 톤온톤으로 AI 분석을 통과한 오늘의 코디!`;
+                        const shareText = `?뼡 ?섏쓽 ?먯쥕 ?⑥뀡 ?뚯뒪??寃곌낵 ?뼡\n\n[?좏깮???꾩씠??\n${clothesTextList}\n\n???꾨꼍???뤾낵 ?ㅼ삩?ㅼ쑝濡?AI 遺꾩꽍???듦낵???ㅻ뒛??肄붾뵒!`;
 
                         const textArea = document.createElement("textarea");
                         textArea.value = shareText;
@@ -174,15 +298,15 @@ window.addEventListener('DOMContentLoaded', () => {
 
                         try {
                             const successful = document.execCommand('copy');
-                            if (successful) ClosetUI.showMessage('내 코디 결과가 복사되었습니다! SNS에 자랑해보세요.', 'success');
-                            else ClosetUI.showMessage('복사에 실패했습니다.', 'error');
+                            if (successful) ClosetUI.showMessage('??肄붾뵒 寃곌낵媛 蹂듭궗?섏뿀?듬땲?? SNS???먮옉?대낫?몄슂.', 'success');
+                            else ClosetUI.showMessage('蹂듭궗???ㅽ뙣?덉뒿?덈떎.', 'error');
                         } catch (err) {
-                            ClosetUI.showMessage('브라우저 복사 기능을 지원하지 않습니다.', 'error');
+                            ClosetUI.showMessage('釉뚮씪?곗? 蹂듭궗 湲곕뒫??吏?먰븯吏 ?딆뒿?덈떎.', 'error');
                         }
                         document.body.removeChild(textArea);
                     };
                 } catch (e) {
-                    ClosetUI.showMessage("분석 중 오류가 발생했습니다.", "error");
+                    ClosetUI.showMessage("遺꾩꽍 以??ㅻ쪟媛 諛쒖깮?덉뒿?덈떎.", "error");
                 }
             });
 
@@ -191,15 +315,15 @@ window.addEventListener('DOMContentLoaded', () => {
                 const occasion = document.getElementById('rec-occasion').value.trim();
 
                 if (!weather || !occasion) {
-                    return ClosetUI.showMessage('날씨와 약속을 모두 입력해주세요!', 'error');
+                    return ClosetUI.showMessage('?좎뵪? ?쎌냽??紐⑤몢 ?낅젰?댁＜?몄슂!', 'error');
                 }
 
                 if (!ClosetServices.isValidWeather(weather)) {
-                    return ClosetUI.showMessage('유효하지 않은 날씨입니다. (예: 맑음, 비, 폭염, 쌀쌀 등)', 'error');
+                    return ClosetUI.showMessage('?좏슚?섏? ?딆? ?좎뵪?낅땲?? (?? 留묒쓬, 鍮? ??뿼, ?? ??', 'error');
                 }
 
                 if (ClosetState.clothingItems.length < 2) {
-                    return ClosetUI.showMessage('다양한 맞춤 추천을 위해 옷장에 옷을 2개 이상 등록해주세요.', 'error');
+                    return ClosetUI.showMessage('?ㅼ뼇??留욎땄 異붿쿇???꾪빐 ?룹옣???룹쓣 2媛??댁긽 ?깅줉?댁＜?몄슂.', 'error');
                 }
 
                 try {
@@ -207,8 +331,12 @@ window.addEventListener('DOMContentLoaded', () => {
                     document.getElementById('rec-result').innerHTML = recHtml;
                     document.getElementById('rec-result-container').classList.remove('hidden');
                 } catch (e) {
-                    ClosetUI.showMessage("추천 중 오류가 발생했습니다.", "error");
+                    ClosetUI.showMessage("異붿쿇 以??ㅻ쪟媛 諛쒖깮?덉뒿?덈떎.", "error");
                 }
             });
         });
 })();
+
+
+
+
