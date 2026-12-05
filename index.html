@@ -8,61 +8,158 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/app.css">
+    <link rel="stylesheet" href="./css/app.css?v=20261206-splash-screen">
 </head>
 
 <body class="text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+    <div id="app-splash" class="app-splash" role="status" aria-label="&#49828;&#47560;&#53944; &#50743;&#51109; &#49884;&#51089; &#51473;">
+        <div class="splash-content">
+            <div class="splash-logo" aria-hidden="true"><i class="fa-solid fa-shirt"></i><span class="splash-sparkle">&#10022;</span></div>
+            <h1>&#49828;&#47560;&#53944; &#50743;&#51109;</h1>
+            <p>&#45208;&#47564;&#51032; &#50743;&#51109;&#51012; &#51456;&#48708;&#54616;&#44256; &#51080;&#50612;&#50836;</p>
+            <div class="splash-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+    <script>
+        (() => {
+            const startedAt = performance.now();
+            const dismissSplash = () => {
+                const splash = document.getElementById('app-splash');
+                if (!splash) return;
+                const delay = Math.max(0, 900 - (performance.now() - startedAt));
+                window.setTimeout(() => {
+                    splash.classList.add('is-hidden');
+                    window.setTimeout(() => splash.remove(), 450);
+                }, delay);
+            };
+            if (document.readyState === 'complete') dismissSplash();
+            else window.addEventListener('load', dismissSplash, { once: true });
+        })();
+    </script>
     <div class="app-container flex flex-col h-screen">
+        <div id="onboarding-screen" class="flex-1 flex flex-col justify-between px-6 pt-12 pb-8">
+            <div class="flex justify-center gap-2" aria-label="소개 진행 상태"><span class="onboarding-dot active"></span><span class="onboarding-dot"></span><span class="onboarding-dot"></span></div>
+            <div class="onboarding-slides flex-1 flex items-center">
+                <section class="onboarding-slide active w-full text-center" data-slide="0">
+                    <div class="onboarding-art closet-art" aria-hidden="true">
+                        <div class="closet-phone"><div class="closet-notch"></div><div class="closet-phone-shirt"><i class="fa-solid fa-shirt"></i></div><div class="closet-phone-label">나의 옷장</div></div>
+                        <i class="fa-solid fa-star closet-star"></i><i class="fa-solid fa-heart closet-heart"></i>
+                        <svg class="closet-illustration" viewBox="0 0 645 364" xmlns="http://www.w3.org/2000/svg">
+                            <g fill="none" stroke="#493840" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 324h40M25 324v-183c0-17 11-28 28-28h365c17 0 28 11 28 28v170"/>
+                                <path d="M433 311v13m-18 0h38M25 324v13m-18 0h40"/>
+                                <path d="M81 110v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m42 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m43 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m43 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m44 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m44 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8m43 22v17m0-17c0-7 9-7 9-14 0-5-4-8-9-8" stroke="#f49aa9" stroke-width="3"/>
+                            </g>
+                            <g stroke="#fff" stroke-width="2" stroke-linejoin="round">
+                                <path fill="#ef476f" d="m65 144 20-9 17 8 18 16-10 12-8-7v93q-27 14-55 0v-93l-8 7-9-12 19-16 14-6Z"/>
+                                <path fill="#a90e35" d="m122 139 18-9 16 7 19 17-10 13-8-7v75q-24 12-47 0v-75l-8 7-9-13 19-16Z"/>
+                                <path fill="#ffd0d8" d="m173 145 18-9 17 8 18 16-10 12-8-7v91q-26 13-52 0v-91l-8 7-9-12 19-16Z"/>
+                                <path fill="#f78da0" d="m235 139 22-11 22 10 21 17-10 13-9-7v37l23 46h-89l23-46v-37l-9 7-10-13 16-16Z"/>
+                                <path fill="#f7a3af" d="m305 146 20-10 18 9 18 15-10 13-8-7v33l28 48-17 18-30-12-20 17-27-17-25 10-15-18 29-46v-33l-8 7-10-13 18-16Z"/>
+                                <path fill="#f7c4cc" d="m368 142 20-10 20 9 20 17-10 12-9-7v42h-48v-42l-9 7-10-12 18-16Z"/>
+                            </g>
+                            <g stroke="#493840" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                                <path fill="#7d1834" d="M523 128q7-14 24-12l31 8 17 47-13 26-58-4-15-35Z"/>
+                                <path fill="#f5d8cf" d="m519 188 59 3 14 106q-28 11-61 0l-12-70-9 72q-17 5-30-2l11-93Z"/>
+                                <path fill="#f7e4de" d="m532 295-1 35-16 20h-11l10-55m66 0 5 36 13 16h-12l-24-18-4-32"/>
+                                <path fill="none" d="m522 146-21 34 19 13m81-22 19 28-30 9"/>
+                            </g>
+                            <path fill="#71323b" d="M526 75q-1-19 17-20 20 1 19 23l-5 28q-9 17-24 2-8-11-7-33Z"/>
+                            <path fill="#f2a18a" d="M531 82q0-17 13-17t14 17v20q-6 13-15 13-12-5-12-17Z"/>
+                            <path fill="#ff8b32" d="M527 79q-8-11-1-22 3-13 16-12 7-10 18-2 13 1 10 14 10 9 2 19l-11-6-11 8-7-9-9 15Z"/>
+                            <path fill="#bb163a" d="m514 135 16-13 41 4 9 44-34 15-34-13Z"/>
+                            <path fill="#f5d8cf" d="m506 151-20 19 12 11 22-13m61-4 21 16-8 13-24-13"/>
+                            <path fill="#e51d45" d="m488 150 52-7 18 22-52 13Z" stroke="#a90e35" stroke-width="3"/>
+                            <circle cx="523" cy="159" r="3" fill="#493840"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-extrabold text-rose-600 mt-8">스마트 옷장</h1><p class="text-sm text-slate-600 mt-3 leading-relaxed">나만의 옷장을 만들고<br>가지고 있는 옷을 한눈에 살펴보세요.</p>
+                </section>
+                <section class="onboarding-slide w-full text-center" data-slide="1">
+                    <div class="onboarding-art score-art" aria-hidden="true"><div class="phone-frame"><div class="phone-notch"></div><div class="phone-shirt"><i class="fa-solid fa-shirt"></i></div><div class="score-pill">스타일 점수 <b>92</b></div></div><i class="fa-solid fa-star score-star"></i><i class="fa-solid fa-heart score-heart"></i></div>
+                    <h1 class="text-2xl font-extrabold text-rose-600 mt-8">스타일 스코어</h1><p class="text-sm text-slate-600 mt-3 leading-relaxed">오늘의 코디를 평가하고<br>나만의 스타일을 찾아보세요.</p>
+                </section>
+                <section class="onboarding-slide w-full text-center" data-slide="2">
+                    <div class="onboarding-art daily-art" aria-hidden="true"><div class="sun-disc"><i class="fa-solid fa-cloud-sun"></i></div><div class="outfit-piece top-piece"><i class="fa-solid fa-shirt"></i></div><div class="outfit-piece bottom-piece"><i class="fa-solid fa-socks"></i></div><div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✦</div></div>
+                    <h1 class="text-2xl font-extrabold text-rose-600 mt-8">AI 데일리 코디</h1><p class="text-sm text-slate-600 mt-3 leading-relaxed">날씨와 일정에 맞춰<br>내 옷으로 코디를 추천받아 보세요.</p>
+                </section>
+            </div>
+            <button id="btn-onboarding-next" type="button" class="w-full bg-black hover:bg-slate-800 text-white font-bold py-4 rounded-2xl transition">다음</button>
+        </div>
 
         <!-- [화면 1] 시작 화면 (닉네임 및 API Key) -->
         <div id="auth-screen"
-            class="flex-1 flex flex-col justify-center px-8 relative z-10 fade-in bg-gradient-to-b from-indigo-50/50 via-white to-white">
+            class="hidden flex-1 flex flex-col justify-center px-8 relative z-10 fade-in bg-gradient-to-b from-indigo-50/50 via-white to-white">
+            <button id="btn-language-auth" type="button" class="language-toggle hidden" aria-label="언어 설정" aria-expanded="false" aria-controls="language-menu" title="언어 설정">
+                <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2.8"/><path d="M4.5 24h39M24 4c6 5.4 9 12.1 9 20s-3 14.6-9 20M24 4c-6 5.4-9 12.1-9 20s3 14.6 9 20M10.5 12.5h27M10.5 35.5h27" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+            </button>
+            <button id="btn-auth-settings" type="button" class="absolute top-5 right-5 w-10 h-10 bg-white/80 text-slate-500 rounded-full flex items-center justify-center hover:bg-white transition shadow-sm" aria-label="설정" title="설정">
+                <i class="fa-solid fa-gear"></i>
+            </button>
             <div class="text-center mb-10 slide-up">
                 <div
-                    class="w-24 h-24 bg-white rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-indigo-100/50 border border-slate-50">
-                    <i class="fa-solid fa-shirt text-5xl text-indigo-500 bg-indigo-50 p-4 rounded-2xl"></i>
+                    class="w-24 h-24 bg-rose-50 rounded-[2rem] flex items-center justify-center mx-auto mb-6 shadow-xl shadow-rose-100/70 border border-white overflow-hidden">
+                    <svg class="w-full h-full" viewBox="0 0 160 128" fill="none" role="img" aria-label="스마트 옷장 옷걸이 로고" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(8 6) scale(.9)" stroke="#be123c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M55 37c0-10 8-17 19-17s18 7 18 17c0 9-5 14-13 20-5 4-8 7-8 13"/>
+                            <path d="m77 72-58 28c-10 5-7 13 3 13h117c10 0 13-9 3-14l-30-17z"/>
+                            <path d="m58 82 22 24 39-43"/>
+                            <path d="m119 39 5-12m8 20 11-7"/>
+                        </g>
+                    </svg>
                 </div>
                 <h1 class="text-3xl font-extrabold text-slate-800 mb-3 tracking-tight">스마트 옷장</h1>
-                <p class="text-slate-500 text-sm font-medium">Google 계정으로 로그인하세요</p>
+                <p class="text-slate-500 text-sm font-medium">&#51060;&#47700;&#51068;&#47196; &#54924;&#50896;&#44032;&#51077;&#54616;&#44256; &#47196;&#44536;&#51064;&#54616;&#49464;&#50836;.</p>
             </div>
 
             <div class="bg-white p-6 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-slate-100 slide-up"
                 style="animation-delay: 0.1s;">
-                <h2 class="text-xl font-bold text-slate-800 mb-2">로그인</h2>
-                <p class="text-sm text-slate-500 mb-6">Google 계정으로 간편하게 옷장을 관리하세요.</p>
+                <div id="auth-file-warning" class="hidden mb-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs font-bold leading-relaxed text-amber-800">
+                    &#51060; &#54028;&#51068;&#51012; &#48148;&#47196; &#50676;&#47732; Firebase &#47196;&#44536;&#51064;/&#54924;&#50896;&#44032;&#51077;&#51060; &#51089;&#46041;&#54616;&#51648; &#50506;&#50500;&#50836;. &#54260;&#45908;&#51032; <strong>run-app.bat</strong> &#51012; &#49892;&#54665;&#54616;&#49464;&#50836;.
+                </div>                <section id="login-panel">
+                    <h2 class="text-xl font-bold text-slate-800 mb-2">&#47196;&#44536;&#51064;</h2>
+                    <p class="text-sm text-slate-500 mb-6">&#51060;&#47492;&#44284; &#48708;&#48128;&#48264;&#54840;&#47196; &#47196;&#44536;&#51064;&#54616;&#49464;&#50836;.</p>
+                    <form id="login-auth-form" class="space-y-3">
+                        <input type="text" id="login-username" autocomplete="username" placeholder="&#51060;&#47492; (&#47196;&#44536;&#51064; ID)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <input type="password" id="login-password" autocomplete="current-password" placeholder="&#48708;&#48128;&#48264;&#54840;" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <label for="remember-login" class="flex items-center gap-2 px-1 py-1 text-sm font-semibold text-slate-600 cursor-pointer">
+                            <input id="remember-login" type="checkbox" checked class="h-4 w-4 accent-rose-600">
+                            <span id="remember-login-label">자동 로그인</span>
+                        </label>
+                        <button type="submit" id="btn-login" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-2xl transition-colors shadow-lg flex justify-center items-center gap-2">&#47196;&#44536;&#51064;</button>
+                    </form>
+                    <button type="button" id="btn-google-login" class="w-full mt-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-3.5 rounded-2xl transition flex justify-center items-center gap-2"><i class="fa-brands fa-google text-red-500"></i>&#44396;&#44544; &#44228;&#51221;&#51004;&#47196; &#47196;&#44536;&#51064;</button>
+                    <button type="button" id="btn-show-signup" class="w-full mt-4 text-sm font-bold text-indigo-600 hover:text-indigo-700">&#54924;&#50896;&#44032;&#51077;</button>
+                </section>
+                <section id="signup-panel" class="hidden">
+                    <h2 class="text-xl font-bold text-slate-800 mb-2">&#54924;&#50896;&#44032;&#51077;</h2>
+                    <p class="text-sm text-slate-500 mb-4">&#51060;&#47492;&#44284; &#48708;&#48128;&#48264;&#54840; &#46608;&#45716; Google &#44228;&#51221;&#51004;&#47196; &#44032;&#51077;&#54616;&#49464;&#50836;.</p>
+                    <form id="username-signup-form" class="space-y-3">
+                        <input type="text" id="signup-username" autocomplete="username" minlength="2" maxlength="24" placeholder="&#51060;&#47492; (&#44256;&#50976;&#54620; &#47196;&#44536;&#51064; ID)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <input type="password" id="signup-password" autocomplete="new-password" minlength="6" placeholder="&#48708;&#48128;&#48264;&#54840; (6&#51088; &#51060;&#49345;)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+                        <button type="submit" id="btn-username-signup" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl transition-colors shadow-lg">&#51060;&#47492;&#44284; &#48708;&#48128;&#48264;&#54840;&#47196; &#54924;&#50896;&#44032;&#51077;</button>
+                    </form>
+                    <div class="flex items-center gap-3 my-4"><div class="h-px bg-slate-200 flex-1"></div><span class="text-xs text-slate-400">&#46608;&#45716;</span><div class="h-px bg-slate-200 flex-1"></div></div>
+                    <button type="button" id="btn-google-signup" class="w-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold py-4 rounded-2xl transition flex justify-center items-center gap-2"><i class="fa-brands fa-google text-red-500"></i>Google &#44228;&#51221;&#51004;&#47196; &#54924;&#50896;&#44032;&#51077;</button>
+                    <button type="button" id="btn-show-login" class="w-full mt-4 text-sm font-bold text-slate-500 hover:text-indigo-600">&#47196;&#44536;&#51064;&#54616;&#47084; &#44032;&#44592;</button>
+                </section>
+            </div>
+        </div>
 
-                <button id="btn-google-login" type="button"
-                    class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-2xl transition-colors shadow-lg shadow-slate-200 flex justify-center items-center gap-3 group">
-                    <i class="fa-brands fa-google text-red-400"></i>
-                    <span>Google로 계속하기</span>
-                </button>
-
-                <button id="btn-local-login" type="button"
-                    class="w-full mt-3 text-sm font-semibold text-indigo-600 hover:text-indigo-800 py-2">
-                    Google 로그인이 안 되나요? 닉네임으로 시작하기
-                </button>
-
-                <div class="mt-5 text-center">
-                    <p class="text-xs text-slate-400">※ Gemini API 키는 선택적으로 입력할 수 있습니다.</p>
-                </div>
-
-                <form id="nickname-form" class="space-y-4 hidden">
+        <div id="login-loading-screen" class="login-loading-screen hidden" role="status" aria-live="polite" aria-label="로그인 중">
+            <div class="login-loading-content">
+                <div id="login-loading-art" class="login-loading-art" aria-hidden="true"></div>
+                <div class="login-loading-brand">
+                    <span class="login-loading-mark"><i class="fa-solid fa-shirt"></i></span>
                     <div>
-                        <input type="text" id="nickname-input" placeholder="닉네임 (예: 패션피플)" required
-                            class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all font-medium placeholder:text-slate-400 mb-3">
-                        <input type="password" id="api-key-input" placeholder="Gemini API Key (선택 입력)"
-                            class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all font-medium placeholder:text-slate-400">
-                        <p class="text-[11px] text-slate-400 mt-2 px-1 font-bold">※ 키가 없어도 하이브리드 로컬 스마트 엔진이 작동합니다.</p>
+                        <h1 id="login-loading-title">스마트 옷장</h1>
+                        <p id="login-loading-subtitle">나만의 옷장을 준비하고 있어요</p>
                     </div>
-                    <button type="submit"
-                        class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 rounded-2xl transition-colors shadow-lg shadow-slate-200 flex justify-center items-center gap-2 group">
-                        <span>옷장 열기</span> <i
-                            class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                    </button>
-                </form>
+                </div>
+                <div class="login-loading-progress" aria-hidden="true"><span></span></div>
             </div>
         </div>
 
@@ -74,15 +171,19 @@
                     <h1 id="user-title" class="text-xl font-extrabold text-slate-800 tracking-tight">나만의 옷장</h1>
                     <p class="text-[11px] text-slate-400 font-bold mt-0.5 tracking-wide">AI FASHION ASSISTANT</p>
                 </div>
-                <div class="flex gap-2">
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="btn-language" type="button" class="language-toggle hidden" aria-label="언어 설정" aria-expanded="false" aria-controls="language-menu" title="언어 설정">
+                            <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2.8"/><path d="M4.5 24h39M24 4c6 5.4 9 12.1 9 20s-3 14.6-9 20M24 4c-6 5.4-9 12.1-9 20s3 14.6 9 20M10.5 12.5h27M10.5 35.5h27" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
                     <button id="btn-add"
                         class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center hover:bg-indigo-100 transition shadow-sm"
                         title="옷 추가하기">
                         <i class="fa-solid fa-plus text-lg"></i>
                     </button>
-                    <button id="btn-settings"
-                        class="w-10 h-10 bg-slate-50 text-slate-500 rounded-full flex items-center justify-center hover:bg-slate-100 transition"
-                        title="Settings" aria-label="Settings">
+                    <button id="btn-exit" type="button" class="hidden" title="&#45208;&#44032;&#44592;" aria-label="&#45208;&#44032;&#44592;"><i class="fa-solid fa-door-open"></i></button>
+                    <button id="btn-settings" class="w-10 h-10 bg-slate-50 text-slate-500 rounded-full flex items-center justify-center hover:bg-slate-100 transition" title="설정" aria-label="설정">
                         <i class="fa-solid fa-gear"></i>
                     </button>
                 </div>
@@ -97,8 +198,7 @@
                                 class="text-indigo-500 text-sm ml-1 bg-indigo-50 px-2 py-0.5 rounded-full font-bold">0</span>
                         </h2>
                     </div>
-                    <div id="closet-category-filters" class="flex gap-2 overflow-x-auto hide-scrollbar pb-2 mb-5"
-                        role="group" aria-label="옷 종류 필터"></div>
+                    <div id="closet-category-filters" class="flex gap-2 overflow-x-auto hide-scrollbar pb-4 -mx-1 px-1" role="group" aria-label="&#50743; &#51333;&#47448; &#54596;&#53552;"></div>
                     <div id="closet-category-sections" class="space-y-8">
                         <!-- 동적 렌더링 -->
                     </div>
@@ -173,35 +273,95 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="view-my-page" class="tab-content p-5 hidden slide-up">
+                    <div class="mb-5">
+                        <p class="mypage-eyebrow">SMART CLOSET</p>
+                        <h2 class="text-2xl font-extrabold text-slate-800" data-i18n="my-page-title">마이페이지</h2>
+                    </div>
+                    <button id="mypage-account-button" type="button" class="mypage-profile-card w-full text-left">
+                        <div id="mypage-avatar" class="mypage-avatar"><span id="mypage-avatar-initial">옷</span><img id="mypage-avatar-photo" class="hidden" alt="프로필 사진"></div>
+                        <div class="min-w-0 flex-1">
+                            <p class="mypage-account-label" data-i18n="account-label">내 계정</p>
+                            <h3 id="mypage-name" class="mypage-name">사용자</h3>
+                            <p id="mypage-email" class="mypage-email">나만의 옷장을 관리해 보세요</p>
+                        </div>
+                        <span class="mypage-member-badge"><i class="fa-solid fa-sparkles"></i><span data-i18n="member-label">옷장 멤버</span></span>
+                    </button>
+                    <section class="mypage-shortcuts" aria-label="빠른 메뉴">
+                        <button type="button" class="mypage-shortcut" data-mypage-action="closet">
+                            <span class="mypage-shortcut-icon closet"><i class="fa-solid fa-door-open"></i></span>
+                            <span data-i18n="shortcut-closet">내 옷장</span>
+                        </button>
+                        <button type="button" class="mypage-shortcut" data-mypage-action="rate">
+                            <span class="mypage-shortcut-icon add"><i class="fa-solid fa-star-half-stroke"></i></span>
+                            <span data-i18n="shortcut-rate">코디 평가</span>
+                        </button>
+                        <button type="button" class="mypage-shortcut" data-mypage-action="recommendations">
+                            <span class="mypage-shortcut-icon settings"><i class="fa-solid fa-compass"></i></span>
+                            <span data-i18n="shortcut-recommendations">맞춤 추천</span>
+                        </button>
+                    </section>
+                    <section class="mypage-summary-card">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="mypage-section-title" data-i18n="closet-summary">옷장 현황</h3>
+                            <i class="fa-solid fa-chart-simple text-rose-400"></i>
+                        </div>
+                        <div class="mypage-stats-grid">
+                            <div class="mypage-stat"><strong id="mypage-total">0</strong><span data-i18n="stat-items">전체 옷</span></div>
+                            <div class="mypage-stat"><strong id="mypage-favorites">0</strong><span data-i18n="stat-favorites">즐겨찾기</span></div>
+                            <div class="mypage-stat"><strong id="mypage-categories">0</strong><span data-i18n="stat-categories">카테고리</span></div>
+                        </div>
+                    </section>
+                    <section class="mypage-notice-card">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="mypage-section-title" data-i18n="closet-tip-title">옷장 사용 팁</h3>
+                            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                        </div>
+                        <p class="mypage-tip-title" data-i18n="closet-tip-head">마음에 드는 옷은 하트로 모아보세요.</p>
+                        <p class="mypage-tip-copy" data-i18n="closet-tip-copy">즐겨찾기한 옷은 각 카테고리에서 먼저 보여요. 옷을 등록하고 나만의 옷장을 채워보세요.</p>
+                    </section>
+                </div>
             </main>
 
             <nav
-                class="bg-white/80 backdrop-blur-md border-t border-slate-100 px-6 py-4 flex justify-around items-center fixed bottom-0 w-full max-w-[480px] z-20 pb-safe shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
+                class="bg-white/80 backdrop-blur-md border-t border-slate-100 px-6 py-4 flex justify-around items-center fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-20 pb-safe shadow-[0_-10px_30px_rgba(0,0,0,0.03)]">
                 <button class="nav-tab flex flex-col items-center gap-1.5 text-indigo-600 transition"
                     data-target="view-closet">
                     <div
                         class="w-12 h-8 flex items-center justify-center rounded-full bg-indigo-50 nav-indicator transition-colors">
-                        <i class="fa-solid fa-door-open text-xl"></i>
-                    </div>
+                        <i class="fa-solid fa-door-open text-xl"></i></div>
                     <span class="text-[10px] font-extrabold tracking-wide">내 옷장</span>
                 </button>
                 <button
                     class="nav-tab flex flex-col items-center gap-1.5 text-slate-400 hover:text-slate-600 transition"
                     data-target="view-rate">
                     <div class="w-12 h-8 flex items-center justify-center rounded-full nav-indicator transition-colors">
-                        <i class="fa-solid fa-star-half-stroke text-xl"></i>
-                    </div>
+                        <i class="fa-solid fa-star-half-stroke text-xl"></i></div>
                     <span class="text-[10px] font-extrabold tracking-wide">코디 평가</span>
                 </button>
                 <button
                     class="nav-tab flex flex-col items-center gap-1.5 text-slate-400 hover:text-slate-600 transition"
                     data-target="view-rec">
                     <div class="w-12 h-8 flex items-center justify-center rounded-full nav-indicator transition-colors">
-                        <i class="fa-solid fa-compass text-xl"></i>
-                    </div>
+                        <i class="fa-solid fa-compass text-xl"></i></div>
                     <span class="text-[10px] font-extrabold tracking-wide">맞춤 추천</span>
                 </button>
+                <button
+                    class="nav-tab flex flex-col items-center gap-1.5 text-slate-400 hover:text-slate-600 transition"
+                    data-target="view-my-page">
+                    <div class="w-12 h-8 flex items-center justify-center rounded-full nav-indicator transition-colors">
+                        <i class="fa-solid fa-user text-xl"></i></div>
+                    <span class="text-[10px] font-extrabold tracking-wide">마이페이지</span>
+                </button>
             </nav>
+        </div>
+
+        <div id="language-menu" class="hidden absolute top-16 right-4 z-[80] w-40 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl" role="menu" aria-label="언어 선택">
+            <button type="button" data-language="ko" class="language-option w-full rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-indigo-50" role="menuitem">한국어</button>
+            <button type="button" data-language="en" class="language-option w-full rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-indigo-50" role="menuitem">English</button>
+            <button type="button" data-language="ja" class="language-option w-full rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-indigo-50" role="menuitem">日本語</button>
+            <button type="button" data-language="zh" class="language-option w-full rounded-xl px-3 py-2.5 text-left text-sm font-bold hover:bg-indigo-50" role="menuitem">中文</button>
         </div>
 
         <!-- [모달] 의류 등록 창 (직접 입력 + 사진 업로드 하이브리드) -->
@@ -275,37 +435,64 @@
         </div>
 
         <!-- [모달] 확인 창 -->
-        <div id="modal-settings"
-            class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 fade-in backdrop-blur-sm">
+        <div id="modal-settings" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 fade-in backdrop-blur-sm">
             <section class="bg-white w-full max-w-[360px] rounded-[2rem] p-6 shadow-2xl">
                 <div class="flex justify-between items-center mb-5">
                     <h3 class="text-xl font-extrabold text-slate-800">&#54660;&#47732; &#49444;&#51221;</h3>
-                    <button id="btn-close-settings"
-                        class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-500"
-                        aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+                    <button id="btn-close-settings" class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-500" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <label for="ui-scale" class="block text-sm font-bold text-slate-700 mb-2">UI &#53356;&#44592; <span
-                        id="ui-scale-value">100%</span></label>
-                <input id="ui-scale" type="range" min="80" max="120" step="5" value="100"
-                    class="w-full accent-indigo-600">
-                <div class="flex justify-between text-xs text-slate-400 mt-1">
-                    <span>&#51089;&#44172;</span><span>&#53356;&#44172;</span>
+                <div class="mb-5">
+                    <p id="settings-language-label" class="text-sm font-bold text-slate-700 mb-2">언어</p>
+                    <div class="grid grid-cols-4 gap-2" role="group" aria-labelledby="settings-language-label">
+                        <button type="button" data-language="ko" class="language-option rounded-xl border border-slate-200 px-2 py-2 text-xs font-bold text-slate-600 hover:bg-indigo-50">한국어</button>
+                        <button type="button" data-language="en" class="language-option rounded-xl border border-slate-200 px-2 py-2 text-xs font-bold text-slate-600 hover:bg-indigo-50">EN</button>
+                        <button type="button" data-language="ja" class="language-option rounded-xl border border-slate-200 px-2 py-2 text-xs font-bold text-slate-600 hover:bg-indigo-50">日本語</button>
+                        <button type="button" data-language="zh" class="language-option rounded-xl border border-slate-200 px-2 py-2 text-xs font-bold text-slate-600 hover:bg-indigo-50">中文</button>
+                    </div>
                 </div>
-                <p class="text-xs text-slate-500 mt-4">&#49444;&#51221;&#51008; &#51060;
-                    &#48652;&#46972;&#50864;&#51200;&#50640; &#51200;&#51109;&#46121;&#45768;&#45796;.</p>
+                <label for="ui-scale" class="block text-sm font-bold text-slate-700 mb-2">UI &#53356;&#44592; <span id="ui-scale-value">100%</span></label>
+                <input id="ui-scale" type="range" min="80" max="120" step="5" value="100" class="w-full accent-indigo-600">
+                <div class="flex justify-between text-xs text-slate-400 mt-1"><span>&#51089;&#44172;</span><span>&#53356;&#44172;</span></div>
+                <p class="text-xs text-slate-500 mt-4">&#49444;&#51221;&#51008; &#51060; &#48652;&#46972;&#50864;&#51200;&#50640; &#51200;&#51109;&#46121;&#45768;&#45796;.</p>
                 <div class="mt-5 flex items-center justify-between rounded-2xl bg-slate-50 p-4">
                     <span class="text-sm font-bold text-slate-700">&#45796;&#53356; &#47784;&#46300;</span>
-                    <button id="btn-toggle-dark" type="button"
-                        class="rounded-full bg-slate-200 px-4 py-2 text-sm font-bold text-slate-700"
-                        aria-pressed="false">&#45140;</button>
+                    <button id="btn-toggle-dark" type="button" class="rounded-full bg-slate-200 px-4 py-2 text-sm font-bold text-slate-700" aria-pressed="false">&#45140;</button>
                 </div>
-                <button id="btn-replay-tour" type="button"
-                    class="mt-3 w-full rounded-2xl border border-slate-200 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">&#44592;&#45733;
-                    &#46308;&#47084;&#48372;&#44592;</button>
-                <button id="btn-logout" type="button"
-                    class="mt-4 w-full rounded-2xl bg-red-50 py-3.5 font-bold text-red-600 hover:bg-red-100 transition">
+                <button id="btn-replay-tour" type="button" class="mt-3 w-full rounded-2xl border border-slate-200 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition">&#44592;&#45733; &#46308;&#47084;&#48372;&#44592;</button>
+                <button id="btn-logout" type="button" class="mt-4 w-full rounded-2xl bg-red-50 py-3.5 font-bold text-red-600 hover:bg-red-100 transition">
                     <i class="fa-solid fa-right-from-bracket mr-2"></i>&#47196;&#44536;&#50500;&#50883;
                 </button>
+            </section>
+        </div>
+
+        <div id="modal-account-details" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 fade-in backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="account-details-title">
+            <section class="w-full max-w-[360px] rounded-[2rem] bg-white p-6 shadow-2xl">
+                <div class="mb-5 flex items-center justify-between">
+                    <h3 id="account-details-title" data-i18n="account-details-title" class="text-xl font-extrabold text-slate-800">내 계정</h3>
+                    <button id="btn-close-account-details" type="button" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500" aria-label="닫기"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="space-y-4 rounded-2xl bg-slate-50 p-4">
+                    <div>
+                        <p id="account-name-label" data-i18n="account-name-label" class="text-xs font-bold text-slate-400">이름</p>
+                        <p id="account-detail-name" class="mt-1 break-all text-sm font-bold text-slate-800"></p>
+                    </div>
+                    <div id="account-google-photo-row" class="hidden">
+                        <p id="account-photo-label" data-i18n="account-photo-label" class="text-xs font-bold text-slate-400">프로필 사진</p>
+                        <img id="account-detail-photo" class="mt-2 h-14 w-14 rounded-full object-cover" alt="Google 프로필 사진">
+                    </div>
+                    <div id="account-google-email-row" class="hidden">
+                        <p id="account-email-label" data-i18n="account-email-label" class="text-xs font-bold text-slate-400">이메일</p>
+                        <p id="account-detail-email" class="mt-1 break-all text-sm font-bold text-slate-800"></p>
+                    </div>
+                    <div id="account-password-row">
+                        <p id="account-password-label" data-i18n="account-password-label" class="text-xs font-bold text-slate-400">비밀번호</p>
+                        <div class="mt-1 flex items-center gap-2">
+                            <p id="account-detail-password" class="font-mono text-sm font-bold tracking-widest text-slate-800"></p>
+                            <button id="btn-toggle-account-password" type="button" class="password-visibility-toggle static h-8 w-8 translate-y-0" aria-label="비밀번호 보기" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <p id="account-password-note" data-i18n="account-password-note" class="mt-4 text-xs leading-relaxed text-slate-500">비밀번호 원문은 저장하지 않으며 일부만 가려 표시합니다.</p>
             </section>
         </div>
 
@@ -327,22 +514,18 @@
             </div>
         </div>
 
-        <div id="feature-tour" class="hidden fixed inset-0 z-[90]" role="dialog" aria-modal="true"
-            aria-labelledby="tour-title">
+        <div id="feature-tour" class="hidden fixed inset-0 z-[90]" role="dialog" aria-modal="true" aria-labelledby="tour-title">
             <div id="tour-focus" class="tour-focus-ring"></div>
             <section id="tour-card" class="tour-card" aria-live="polite">
                 <div class="flex items-center justify-between mb-3">
                     <span id="tour-step-count" class="text-xs font-extrabold tracking-widest text-indigo-500"></span>
-                    <button id="tour-skip" type="button"
-                        class="text-xs font-bold text-slate-400 hover:text-slate-700">&#44148;&#45320;&#46832;&#44592;</button>
+                    <button id="tour-skip" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700">&#44148;&#45320;&#46832;&#44592;</button>
                 </div>
                 <h2 id="tour-title" class="text-lg font-extrabold text-slate-800 mb-2"></h2>
                 <p id="tour-description" class="text-sm leading-relaxed text-slate-600"></p>
                 <div class="flex items-center justify-between mt-6 gap-3">
-                    <button id="tour-prev" type="button"
-                        class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">&#51060;&#51204;</button>
-                    <button id="tour-next" type="button"
-                        class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">&#45796;&#51020;</button>
+                    <button id="tour-prev" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">&#51060;&#51204;</button>
+                    <button id="tour-next" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">&#45796;&#51020;</button>
                 </div>
             </section>
         </div>
@@ -353,12 +536,13 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
-    <script defer src="./js/state.js"></script>
-    <script defer src="./js/ui.js"></script>
-    <script defer src="./js/clothing-service.js"></script>
-    <script defer src="./js/recommendation-service.js"></script>
-    <script defer src="./js/closet-view.js"></script>
-    <script defer src="./js/app.js"></script>
+    <script defer src="./js/state.js?v=20261201-password-memory-session"></script>
+    <script defer src="./js/ui.js?v=20261127-full-language-v3"></script>
+    <script defer src="./js/clothing-service.js?v=20261206-six-step-care-guide-v2"></script>
+    <script defer src="./js/recommendation-service.js?v=20261130-contextual-recommendations"></script>
+    <script defer src="./js/closet-view.js?v=20261206-laundry-guide-scroll-fix"></script>
+    <script defer src="./js/language.js?v=20261206-six-step-care-guide-v2"></script>
+    <script defer src="./js/app.js?v=20261201-password-memory-session"></script>
 </body>
 
 </html>
